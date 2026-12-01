@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1200.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.controller.DashboardController">
+   <left>
+      <VBox prefWidth="240.0" spacing="14.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="24.0" left="18.0" right="18.0" top="24.0" />
+         </padding>
+         <children>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="sidebar-brand" text="RR COFFEE" />
+                  <Label styleClass="sidebar-tagline" text="Point of Sale &amp; Inventory" />
+               </children>
+            </VBox>
+
+            <VBox spacing="2.0" styleClass="kasir-info-box">
+               <padding>
+                  <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+               </padding>
+               <children>
+                  <Label styleClass="kasir-role-label" text="Kasir Aktif" />
+                  <Label fx:id="kasirNameLabel" styleClass="kasir-name-label" text="Kasir RR Coffee" wrapText="true" />
+               </children>
+            </VBox>
+
+            <Separator />
+
+            <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <Button fx:id="btnTransaksi" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showTransaksi" styleClass="nav-btn" text="Kasir &amp; Transaksi" />
+                  <Button fx:id="btnProduk" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showProduk" styleClass="nav-btn" text="Menu &amp; Produk" />
+                  <Button fx:id="btnPersons" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showPersons" styleClass="nav-btn" text="Kasir &amp; Pelanggan" />
+               </children>
+            </VBox>
+
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" styleClass="logout-btn" text="Keluar" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <StackPane fx:id="contentArea" styleClass="content-area" BorderPane.alignment="CENTER" />
+   </center>
+</BorderPane>

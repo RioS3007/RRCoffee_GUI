@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #F6F5F2;
+            color: #1E2421;
+            padding: 10px;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+        .receipt {
+            background-color: #FFFFFF;
+            border: 1px solid #E2DFD9;
+            border-radius: 8px;
+            padding: 14px 12px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .brand {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            color: #2B2118;
+        }
+        .tagline {
+            font-size: 9.5px;
+            color: #6E6A63;
+            margin-top: 2px;
+        }
+        .divider {
+            border: none;
+            border-top: 1px dashed #C7C2B8;
+            margin: 8px 0;
+        }
+        .meta-table, .items-table, .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .meta-table td {
+            font-size: 10px;
+            padding: 1.5px 0;
+            color: #4A4741;
+        }
+        .meta-table td:last-child {
+            text-align: right;
+            font-weight: bold;
+            color: #1E2421;
+        }
+        .items-table td {
+            padding: 4px 0;
+            vertical-align: top;
+            font-size: 10.5px;
+        }
+        .items-table small {
+            display: block;
+            font-size: 9px;
+            color: #78746C;
+            margin-top: 1px;
+        }
+        .summary-table td {
+            padding: 2px 0;
+            font-size: 10.5px;
+        }
+        .summary-table td:last-child {
+            text-align: right;
+        }
+        .total-row td {
+            font-size: 12px;
+            font-weight: bold;
+            color: #2B2118;
+            padding-top: 4px;
+            padding-bottom: 4px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 9.5px;
+            color: #6E6A63;
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <div class="header">
+            <div class="brand">RR COFFEE</div>
+            <div class="tagline">Specialty Coffee &amp; Roastery</div>
+        </div>
+
+        <hr class="divider">
+
+        <table class="meta-table">
+            <tr>
+                <td>No. Order</td>
+                <td>{{KODE}}</td>
+            </tr>
+            <tr>
+                <td>Waktu</td>
+                <td>{{WAKTU}}</td>
+            </tr>
+            <tr>
+                <td>Kasir</td>
+                <td>{{KASIR}}</td>
+            </tr>
+            <tr>
+                <td>Pelanggan</td>
+                <td>{{PELANGGAN}}</td>
+            </tr>
+        </table>
+
+        <hr class="divider">
+
+        <table class="items-table">
+            {{ITEMS}}
+        </table>
+
+        <hr class="divider">
+
+        <table class="summary-table">
+            <tr class="total-row">
+                <td>TOTAL</td>
+                <td>{{TOTAL}}</td>
+            </tr>
+            <tr>
+                <td>Bayar</td>
+                <td>{{BAYAR}}</td>
+            </tr>
+            <tr>
+                <td>Kembalian</td>
+                <td>{{KEMBALIAN}}</td>
+            </tr>
+        </table>
+
+        <hr class="divider">
+
+        <div class="footer">
+            Terima kasih telah berbelanja!<br>
+            Simpan struk ini sebagai bukti pembayaran.
+        </div>
+    </div>
+</body>
+</html>
